@@ -1,0 +1,72 @@
+@use "../global/_variables" as *;
+@use "../global/_mixins" as *;
+
+.account {
+  padding: 64px 0 20px;
+
+  @include vp-767 {
+    padding: 16px 0 20px;
+  }
+
+  &__header {
+    margin: 0 0 64px;
+
+    @include vp-767 {
+      margin: 0 0 40px;
+    }
+  }
+
+  &__title {
+    font-size: 48px;
+    line-height: 56px;
+    margin: 0 0 64px;
+
+    @include vp-767 {
+      font-size: 24px;
+      line-height: 32px;
+      margin: 0 0 40px;
+    }
+  }
+
+  &__buttons {
+    display: flex;
+    gap: 64px;
+
+    @include vp-767 {
+      gap: 24px;
+    }
+  }
+
+  &__btn {
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 32px;
+    padding: 8px 0;
+    color: $color-white;
+    background-color: inherit;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    &--active {
+      border-bottom: 1.5px solid $color-heliotrope;
+    }
+  }
+
+  &__btn-name {
+
+    @include vp-767 {
+      display: none;
+    }
+
+    &--mobile {
+      display: none;
+
+      @include vp-767 {
+        display: block;
+      }
+    }
+  }
+}

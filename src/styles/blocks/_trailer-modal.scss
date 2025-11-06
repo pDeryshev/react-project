@@ -1,0 +1,111 @@
+@use "../global/_variables" as *;
+@use "../global/_mixins" as *;
+
+.trailer-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+
+  &__content {
+    position: relative;
+    width: 100vw;
+    max-width: 960px;
+    background-color: $color-black;
+
+    &:hover .trailer-modal__close,
+    &:focus .trailer-modal__close {
+      display: flex;
+    }
+  }
+
+  &__close {
+    position: absolute;
+    top: 0;
+    right: -24px;
+    transform: translateX(100%);
+    background-color: $color-white;
+    border: none;
+    border-radius: 24px;
+    width: 48px;
+    height: 48px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+
+    @include vp-767 {
+      top: 8px;
+      right: 8px;
+      width: 32px;
+      height: 32px;
+      transform: none;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -35px;
+      width: 60px;
+      height: 70px;
+    }
+  }
+
+  &__wrapper {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+  }
+
+  &__player {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    font-size: 32px;
+    line-height: 38px;
+    font-weight: 400;
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    justify-content: center;
+
+    @include vp-767 {
+      font-size: 24px;
+      line-height: 30px;
+    }
+  }
+
+  &__trailer-not-available {
+    padding: 3rem 2rem;
+    text-align: center;
+    color: $color-white;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__trailer-not-available-text {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+}

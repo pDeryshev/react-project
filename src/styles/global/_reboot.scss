@@ -1,0 +1,56 @@
+@use "./variables" as *;
+
+*,
+*::after,
+*::before {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+#root,
+.App {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-family: $ff-main;
+  color: $color-white;
+  background: linear-gradient(180deg, $color-black 0%, $color-dark-blue 100%),
+    linear-gradient(178.73deg, $color-aqua -17.53%, $color-aqua-04 131.74%);
+  background-color: $color-black;
+
+}
+
+main {
+  flex-grow: 1;
+}
+
+img {
+  display: block;
+  height: auto;
+  object-fit: cover;
+  max-width: 100%;
+}
+
+a {
+  text-decoration: none;
+  transition: transform $transition-300;
+
+  &:hover,
+  &:focus {
+    transform: scale(1.05);
+    outline: none;
+  }
+}

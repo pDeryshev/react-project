@@ -1,0 +1,101 @@
+@use "../global/_variables" as *;
+@use "../global/_mixins" as *;
+
+.about-movie {
+  padding: 0;
+  margin: 0 0 120px;
+
+  @include vp-1023 {
+    margin: 0 0 32px;
+  }
+
+  &__title {
+    margin: 0 0 64px;
+    font-size: 40px;
+    line-height: 48px;
+
+    @include vp-1023 {
+      font-size: 32px;
+      line-height: 40px;
+      margin: 0 0 40px;
+    }
+
+    @include vp-767 {
+      font-size: 24px;
+      line-height: 32px;
+    }
+  }
+
+  &__list {
+    padding: 0;
+    margin: 0;
+    list-style-type: none;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 500px;
+
+    @include vp-767 {
+      max-width: 100%;
+      gap: 12px;
+    }
+  }
+
+  &__item {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+
+    @include vp-767 {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+  }
+
+  &__dotted {
+    border-bottom: 1px dotted $color-white-70;
+    margin-right: 8px;
+
+    @include vp-767 {
+      display: none;
+    }
+  }
+
+  &__text {
+    font-size: 18px;
+    line-height: 24px;
+
+    &--label {
+      min-width: max-content;
+      margin-right: 8px;
+
+      @include vp-1023 {
+        font-size: 16px;
+        line-height: 22px;
+      }
+
+      @include vp-767 {
+        font-size: 14px;
+        line-height: 20px;
+        margin: 0;
+        color: $color-white-50;
+      }
+    }
+
+    &--value {
+      width: max-content;
+      min-width: 145px;
+
+      @include vp-1023 {
+        font-size: 16px;
+        line-height: 22px;
+      }
+
+      @include vp-767{
+        min-width: none;
+        font-size: 18px;
+        line-height: 24px;
+      }
+    }
+  }
+}

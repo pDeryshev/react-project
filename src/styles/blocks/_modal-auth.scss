@@ -1,0 +1,160 @@
+@use "../global/_variables" as *;
+@use "../global/_mixins" as *;
+
+.modal-auth {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: $color-black-50;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100000;
+
+  &__wrapper {
+    background-color: $color-white;
+    padding: 64px 40px;
+    border-radius: 24px;
+    max-width: 420px;
+    position: relative;
+
+    @include vp-767 {
+      max-width: 335px;
+      padding: 64px 20px 32px;
+      width: 100%;
+    }
+  }
+
+  &__form {
+    margin: 0 0 24px;
+  }
+
+  &__btn-close {
+    border: none;
+    background-color: $color-white;
+    border-radius: 24px;
+    cursor: pointer;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 0;
+    right: -72px;   
+    transition: transform $transition-300;
+
+    &:hover,
+    &:focus {
+      transform: scale(1.05);
+    }
+
+    @include vp-767 {
+      border-radius: none;
+      padding: 0;
+      background-color: inherit;
+      right: 20px;
+      top: 20px;
+      transform: none;
+    }
+  }
+
+  &__logo {
+    margin: 0 auto 40px;
+
+    @include vp-767 {
+      margin: 0 auto 32px;
+    }
+  }
+
+  &__input-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0 0 24px;
+    min-width: 340px;
+
+    @include vp-767 {
+      min-width: inherit;
+      width: 100%;
+    }
+  }
+
+  &__input-field {
+    width: 100%;
+    background-color: inherit;
+    border: 1px solid $color-black-40;
+    padding: 16px 16px 16px 52px;
+    font-size: 18px;
+    line-height: 24px;
+
+    &::placeholder {
+      color: $color-black-40;
+    }
+  }
+
+  &__label {
+    position: absolute;
+    color: $color-black-40;
+    left: 16px;
+    top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__auth-error {
+    color: $color-red;
+    display: block;
+    margin: 0 0 15px;
+    text-align: center;
+  }
+
+  &__btn-submit {
+    width: 100%;
+    background-color: $color-cornflower;
+    font-weight: 700;
+    border: none;
+  }
+
+  &__btn-replace {
+    background-color: inherit;
+    border: none;
+    color: $color-black;
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 700;
+    width: 100%;
+    margin: 0 auto;
+    cursor: pointer;
+    transition: transform $transition-300;
+
+    &:hover,
+    &:focus {
+      transform: scale(1.05);
+    }
+  }
+
+  &__succses {
+    color: $color-black;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin: 0 0 24px;
+
+  }
+
+  &__succses-title {
+    font-size: 24px;
+    line-height: 32px;
+    margin: 0;
+  }
+
+  &__succses-text {
+    font-size: 18px;
+    line-height: 24px;
+    margin: 0;
+  }
+}

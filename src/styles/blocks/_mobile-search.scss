@@ -1,0 +1,150 @@
+@use "../global/_variables" as *;
+@use "../global/_mixins" as *;
+
+.mobile-search {
+  position: fixed;
+  z-index: 100;
+  top: 20px;
+
+  @include vp-1023 {
+    min-width: 708px;
+  }
+
+  @include vp-767 {
+    min-width: 335px;
+  }
+
+  &__wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+  }
+
+  &__header {
+    width: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+
+  &__back {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: inherit;
+    border: none;
+    padding: 0;
+    margin: 0;
+    z-index: 1000;
+    color: $color-white;
+  }
+
+  &__field {
+    padding: 16px 52px;
+    font-size: 18px;
+    line-height: 24px;
+    color: $color-white;
+    outline: none;
+    width: 100%;
+
+    &::placeholder {
+      font-size: 18px;
+      line-height: 24px;
+    }
+
+    &:hover,
+    &:focus-visible {
+      border-color: inherit;
+      outline: none;
+      background-color: $color-black-olive;
+    }
+  }
+
+  &__icon {
+    color: $color-white;
+    fill-opacity: 0.5;
+    position: absolute;
+    top: 16px;
+    left: 16px;
+  }
+
+  &__results {
+    position: absolute;
+    top: 64px;
+    width: 100%;
+  }
+
+  &__list {
+    padding: 0;
+    margin: 0;
+    list-style-type: none;
+    width: 100%;
+    background-color: $color-black-olive;
+    padding: 24px 20px;
+    border-radius: 6px;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow: auto;
+    gap: 16px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  &__item {
+    min-width: 220px;
+  }
+
+  &__poster {
+    max-width: 158px;
+    margin: 0 0 16px;
+  }
+
+  &__description {
+    color: $color-white-70;
+    font-size: 14px;
+    line-height: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 8px;
+  }
+
+  &__rating {
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 12px;
+    color: $color-white;
+
+    &--excellent {
+      background-color: $color-gold;
+    }
+
+    &--good {
+      background-color: $color-green;
+    }
+
+    &--average {
+      background-color: $color-gray;
+    }
+
+    &--poor {
+      background-color: $color-red;
+    }
+  }
+
+  &__title {
+    color: $color-white;
+    font-size: 18px;
+    line-height: 24px;
+    margin: 0;
+  }
+}

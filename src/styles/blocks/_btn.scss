@@ -1,0 +1,27 @@
+@use "../global/_variables" as *;
+
+.btn {
+  border: 1px solid $color-black-66;
+  border-radius: 28px;
+  background-color: $color-black-olive;
+  color: $color-white;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  line-height: 24px;
+  position: relative;
+  cursor: pointer;
+  transition: transform $transition-300;
+
+  &:hover,
+  &:focus {
+    transform: scale(1.05);
+    outline: none;
+  }
+
+  &--large {
+    padding: 16px 48px;
+  }
+}

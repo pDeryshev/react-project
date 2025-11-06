@@ -1,0 +1,162 @@
+@use "../global/_variables" as *;
+@use "../global/_mixins" as *;
+
+.header {
+  padding: 24px 0;
+
+  @include vp-1023 {
+    padding: 20px 0;
+  }
+
+  @include vp-767 {
+    padding: 16px 0;
+  }
+
+  &__wrapper {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+    justify-content: space-between;
+    position: relative;
+
+    @include vp-1023 {
+      gap: 30px;
+    }
+
+    @include vp-767 {
+      gap: 20px;
+    }
+  }
+
+  &__logo-link {
+
+    @include vp-1023 {
+      flex-grow: 1000;
+    }
+
+    @include vp-767 {
+      margin-right: 109px;
+    }
+  }
+
+  &__inner {
+    display: flex;
+    gap: 40px;
+    flex-grow: 1;
+
+    @include vp-1023 {
+      gap: 30px;
+    }
+
+    @include vp-767 {
+      gap: 20px;
+    }
+  }
+
+  &__search {
+    flex-grow: 1;
+    display: flex;
+  }
+
+  &__input {
+    display: flex;
+    flex-grow: 1;
+  }
+
+  &__input-field {
+    flex-grow: 1;
+    color: $color-white;
+    font-size: 18px;
+    line-height: 24px;
+
+    @include vp-1023 {
+      display: none;
+    }
+
+    &--mobile {
+      display: none;
+      color: $color-white;
+      fill-opacity: 1;
+
+      @include vp-1023 {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: inherit;
+        border: none;
+      }
+    }
+  }
+
+  &__input-icon {
+    fill-opacity: 0.5;
+
+    @include vp-1023 {
+      display: none;
+    }
+  }
+
+  &__btn {
+    background-color: inherit;
+    border: none;
+    color: $color-white;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 32px;
+    padding: 0;
+
+    @include vp-1023 {
+      display: none;
+    }
+
+    &--mobile {
+      display: none;
+
+      @include vp-1023 {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: none;
+        background-color: inherit;
+        padding: 0;
+      }
+    }
+  }
+
+  &__account-link-wrapper {
+    transition: transform $transition-300;
+
+    &:hover,
+    &:focus {
+      transform: scale(1.05);
+      outline: none;
+    }
+  }
+
+  &__account-link {
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 32px;
+    padding: 8px 0;
+    color: $color-white;
+
+    @include vp-1023 {
+      display: none;
+    }
+
+    &--active {
+      border-bottom: 1.5px solid $color-heliotrope;
+    }
+
+    &--mobile {
+      display: none;
+      color: $color-white;
+
+      @include vp-1023 {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+  }
+}

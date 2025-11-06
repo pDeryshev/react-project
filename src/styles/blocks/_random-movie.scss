@@ -1,0 +1,150 @@
+@use "../global/_variables" as *;
+@use "../global/_mixins" as *;
+
+.random-movie {
+  margin: 0 0 40px;
+  padding: 32px 0 0;
+
+  @include vp-1023 {
+    margin: 0 0 56px;
+    padding: 0;
+  }
+
+  @include vp-767 {
+    margin: 0 0 56px;
+    padding: 0;
+  }
+
+  &__wrapper {
+    display: grid;
+    grid-template-columns: 600px 1fr;
+    align-items: center;
+
+    @include vp-1023 {
+      display: flex;
+      flex-direction: column-reverse;
+    }
+  }
+
+  &__description {
+    padding: 0 10px 0 0;
+
+    @include vp-1023 {
+      padding: 24px 0 0 0;
+    }
+  }
+
+  &__description-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 0 0 60px;
+
+    @include vp-1023 {
+      margin: 0 0 40px;
+    }
+
+    @include vp-767 {
+      gap: 12px;
+    }
+  }
+
+  &__description-top {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    font-size: 18px;
+    line-height: 24px;
+
+    @include vp-767 {
+      font-size: 14px;
+      line-height: 20px;
+    }
+  }
+
+  &__rating {
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 12px;
+
+    &--excellent {
+      background-color: $color-gold;
+    }
+
+    &--good {
+      background-color: $color-green;
+    }
+
+    &--average {
+      background-color: $color-gray;
+    }
+
+    &--poor {
+      background-color: $color-red;
+    }
+  }
+
+  &__inner-desq {
+    color: $color-white-70;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 48px;
+    line-height: 56px;
+
+    @include vp-1023 {
+      font-size: 36px;
+      line-height: 42px;
+    }
+
+    @include vp-767 {
+      font-size: 24px;
+      line-height: 32px;
+    }
+  }
+
+  &__plot {
+    margin: 0;
+    color: $color-white-70;
+    font-size: 24px;
+    line-height: 32px;
+
+    @include vp-1023 {
+      font-size: 20px;
+      line-height: 28px;
+    }
+
+    @include vp-767 {
+      font-size: 18px;
+      line-height: 24px;
+    }
+  }
+
+  &__buttons {
+    display: flex;
+    gap: 16px;
+
+    @include vp-767 {
+      flex-direction: column;
+    }
+  }
+
+  &__buttons-inner {
+    display: flex;
+    gap: 16px;
+  }
+
+  &__btn {
+
+    &--trailer {
+      background-color: $color-cornflower;
+    }
+  }
+
+  &__poster {
+    border-radius: 16px;
+  }
+}

@@ -1,0 +1,194 @@
+@use "../global/_variables" as *;
+@use "../global/_mixins" as *;
+
+.movie-details {
+  margin: 0 0 40px;
+  padding: 32px 0 0;
+
+  @include vp-1023 {
+    padding: 25px 0 0;
+    margin: 0 0 30px;
+  }
+
+  @include vp-767 {
+    margin: 0;
+    padding: 0;
+  }
+
+  &__wrapper {
+    display: grid;
+    grid-template-columns: 600px 1fr;
+    align-items: center;
+
+    @include vp-1023 {
+      grid-template-columns: 400px 1fr;
+    }
+
+    @include vp-767 {
+      display: flex;
+      flex-direction: column-reverse;
+
+    }
+  }
+
+  &__description {
+    padding: 0 10px 0 0;
+
+    @include vp-767 {
+      padding: 0;
+      margin: 0 0 24px;
+    }
+  }
+
+  &__description-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 0 0 60px;
+
+    @include vp-1023 {
+      gap: 12px;
+      margin: 0 0 40px;
+    }
+
+    @include vp-767 {
+      gap: 12px;
+      margin: 0 0 32px;
+    }
+  }
+
+  &__description-top {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    font-size: 18px;
+    line-height: 24px;
+
+    @include vp-1023 {
+      font-size: 14px;
+      line-height: 22px;
+    }
+
+    @include vp-767 {
+      font-size: 14px;
+      line-height: 20px;
+
+    }
+  }
+
+  &__rating {
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 12px;
+
+    @include vp-767 {
+      font-size: 18px;
+      line-height: 24px;
+    }
+
+    &--excellent {
+      background-color: $color-gold;
+    }
+
+    &--good {
+      background-color: $color-green;
+    }
+
+    &--average {
+      background-color: $color-gray;
+    }
+
+    &--poor {
+      background-color: $color-red;
+    }
+  }
+
+  &__inner-desc {
+    color: $color-white-70;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 48px;
+    line-height: 56px;
+
+    @include vp-1023 {
+      font-size: 36px;
+      line-height: 44px;
+    }
+
+    @include vp-767 {
+      font-size: 24px;
+      line-height: 32px;
+    }
+  }
+
+  &__plot {
+    margin: 0;
+    color: $color-white-70;
+    font-size: 24px;
+    line-height: 32px;
+
+    @include vp-1023 {
+      font-size: 20px;
+      line-height: 28px;
+    }
+
+    @include vp-767 {
+      font-size: 18px;
+      line-height: 24px;
+    }
+  }
+
+  &__buttons {
+    display: flex;
+    gap: 16px;
+  }
+
+  &__btn {
+
+    &--trailer {
+      background-color: $color-cornflower;
+
+      @include vp-767 {
+        min-width: 251px;
+      }
+    }
+
+    &-icon {
+      min-width: 68px;
+    }
+  }
+
+  &__poster {
+    border-radius: 16px;
+    overflow: hidden;
+    margin: 0 0 24px;
+
+    @include vp-1023 {
+      margin: 0;
+    }
+  }
+
+  &__loading,
+  &__error {
+    font-size: 32px;
+    line-height: 38px;
+    font-weight: 400;
+    display: flex;
+    gap: 5px;
+    padding: 20px 0 0;
+
+    @include vp-1023 {
+      font-size: 36px;
+      line-height: 44px;
+    }
+
+    @include vp-767 {
+      font-size: 24px;
+      line-height: 30px;
+    }
+  }
+}

@@ -1,0 +1,86 @@
+@use "../global/_variables" as *;
+@use "../global/_mixins" as *;
+
+.search-result {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  background-color: $color-black-olive;
+  border-radius: 8px;
+  z-index: 100;
+  width: 559px;
+
+  @include vp-1023 {
+    display: none;
+  }
+
+  &__list {
+    padding: 0;
+    margin: 0;
+    list-style-type: none;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__item {
+    padding: 20px 8px;
+    width: 100%;
+  }
+
+  &__link {
+    display: flex;
+    max-width: 100%;
+    gap: 16px;
+
+    &:hover,
+    &:focus-visible {
+      transform: none;
+      outline: none;
+    }
+  }
+
+  &__poster {
+    width: 40px;
+    height: 52px;
+  }
+
+  &__description {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    color: $color-white-70;
+    margin: 0 0 8px;
+  }
+
+  &__rating {
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    color: $color-white;
+
+    &--excellent {
+      background-color: $color-gold;
+    }
+
+    &--good {
+      background-color: $color-green;
+    }
+
+    &--average {
+      background-color: $color-gray;
+    }
+
+    &--poor {
+      background-color: $color-red;
+    }
+  }
+
+  &__title {
+    color: $color-white;
+    font-size: 18px;
+    line-height: 24px;
+    margin: 0;
+  }
+}
